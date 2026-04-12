@@ -11,11 +11,10 @@ RUN npm ci
 # Copy source code
 COPY . .
 
-# Create non-root user
-RUN addgroup -g 1001 -S nodejs
-RUN adduser -S nextjs -u 1001
+# Non-root user must own /app so Vite can write caches (see also cacheDir in vite.config.ts)
+RUN adduser -S nextjs -u 1001 && chown -R nextjs /app
 USER nextjs
 
-EXPOSE 3000
+EXPOSE 5051
 
 CMD ["npm", "run", "dev"]

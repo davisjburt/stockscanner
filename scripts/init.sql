@@ -18,9 +18,10 @@ CREATE EXTENSION IF NOT EXISTS "pg_stat_statements";
 -- CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_alerts_user_unread ON alerts(user_id, is_read, created_at DESC);
 
 -- Set up database configuration for better performance
-ALTER SYSTEM SET shared_preload_libraries = 'pg_stat_statements';
-ALTER SYSTEM SET track_activity_query_size = 2048;
-ALTER SYSTEM SET pg_stat_statements.track = all;
+-- Note: pg_stat_statements needs to be loaded before these settings work
+-- ALTER SYSTEM SET shared_preload_libraries = 'pg_stat_statements';
+-- ALTER SYSTEM SET track_activity_query_size = 2048;
+-- ALTER SYSTEM SET pg_stat_statements.track = 'all';
 
 -- Configure timezone
 SET timezone = 'UTC';

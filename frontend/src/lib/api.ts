@@ -1,6 +1,9 @@
 import axios from 'axios'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+// Empty base URL = same origin; Vite dev server proxies /api → backend (required for Docker UI).
+const envApi = import.meta.env.VITE_API_URL
+const API_BASE_URL =
+  envApi != null && String(envApi).length > 0 ? String(envApi) : ''
 
 export const api = axios.create({
   baseURL: API_BASE_URL,

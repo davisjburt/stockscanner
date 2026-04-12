@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { api, ScanHit, Alert } from '../lib/api'
-import { TrendingUp, Bell, Eye, ArrowUp, ArrowDown } from 'lucide-react'
+import { TrendingUp, Bell, Eye, ArrowUp } from 'lucide-react'
 
 export function DashboardPage() {
   const { data: latestScanResults } = useQuery({

@@ -16,12 +16,12 @@ config = context.config
 fileConfig(config.config_file_name)
 logger = logging.getLogger('alembic')
 
-# add your model's MetaData object here
-# for 'autogenerate' support
-# from myapp import mymodel
-# target_metadata = mymodel.Base.metadata
+# Model metadata for autogenerate / upgrade (must import models so tables register)
+from backend.app import db
+import backend.app.models  # noqa: F401
+
 config.set_main_option('sqlalchemy.url', 'postgresql://localhost/stockscanner')
-target_metadata = None
+target_metadata = db.metadata
 
 # other values from the config, defined by the needs of env.py,
 # can be acquired:

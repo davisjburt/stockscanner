@@ -28,7 +28,7 @@ export function LoginPage() {
         await register(formData)
       }
     } catch (err: any) {
-      setError(err.response?.data?.error || 'An error occurred')
+      setError(err.response?.data?.error || err.message || 'An error occurred')
     }
   }
 

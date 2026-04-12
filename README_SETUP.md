@@ -53,8 +53,8 @@ This guide will help you get the Stock Scanner application running locally using
    ```
 
 5. **Access the application**
-   - Frontend: http://localhost:3000
-   - Backend API: http://localhost:5000
+   - Frontend: http://localhost:5051
+   - Backend API: http://localhost:5050
    - Database: localhost:5432 (postgres/password)
 
 ## Development Workflow
@@ -114,8 +114,8 @@ docker-compose restart worker
 
 ### Services
 
-- **Frontend**: React + Vite + TypeScript (port 3000)
-- **Backend**: Flask API (port 5000)
+- **Frontend**: React + Vite + TypeScript (port 5051)
+- **Backend**: Flask API (port 5050)
 - **Worker**: Background data processing
 - **Database**: PostgreSQL (port 5432)
 - **Cache**: Redis (port 6379)

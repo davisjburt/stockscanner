@@ -14,7 +14,7 @@ class Bar1m(db.Model):
     volume = db.Column(db.BigInteger, nullable=False)
     
     # Composite index for efficient time-series queries
-    __table_args__ = (db.Index('idx_symbol_timestamp', 'symbol_id', 'timestamp'),)
+    __table_args__ = (db.Index('idx_bars_1m_symbol_timestamp', 'symbol_id', 'timestamp'),)
     
     def to_dict(self):
         return {
@@ -40,7 +40,7 @@ class Bar5m(db.Model):
     close = db.Column(db.Numeric(10, 2), nullable=False)
     volume = db.Column(db.BigInteger, nullable=False)
     
-    __table_args__ = (db.Index('idx_symbol_timestamp', 'symbol_id', 'timestamp'),)
+    __table_args__ = (db.Index('idx_bars_5m_symbol_timestamp', 'symbol_id', 'timestamp'),)
     
     def to_dict(self):
         return {
@@ -66,7 +66,7 @@ class Bar1d(db.Model):
     close = db.Column(db.Numeric(10, 2), nullable=False)
     volume = db.Column(db.BigInteger, nullable=False)
     
-    __table_args__ = (db.Index('idx_symbol_timestamp', 'symbol_id', 'timestamp'),)
+    __table_args__ = (db.Index('idx_bars_1d_symbol_timestamp', 'symbol_id', 'timestamp'),)
     
     def to_dict(self):
         return {

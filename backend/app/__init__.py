@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_jwt_extended import JWTManager
@@ -7,6 +7,8 @@ from dotenv import load_dotenv
 import os
 
 load_dotenv()
+
+_MIGRATIONS_DIR = os.path.join(os.path.dirname(__file__), '..', 'migrations')
 
 db = SQLAlchemy()
 migrate = Migrate()
@@ -23,16 +25,20 @@ def create_app(config_name='development'):
     
     # Initialize extensions
     db.init_app(app)
-    migrate.init_app(app, db)
+    migrate.init_app(app, db, directory=_MIGRATIONS_DIR)
     jwt.init_app(app)
     CORS(app)
-    
+
+    @app.route('/')
+    def _root():
+        return jsonify(status='ok', service='stockscanner-api')
+
     # Register blueprints
-    from backend.app.api.auth import auth_bp
-    from backend.app.api.symbols import symbols_bp
-    from backend.app.api.watchlists import watchlists_bp
-    from backend.app.api.scans import scans_bp
-    from backend.app.api.alerts import alerts_bp
+    from .api.auth import auth_bp
+    from .api.symbols import symbols_bp
+    from .api.watchlists import watchlists_bp
+    from .api.scans import scans_bp
+    from .api.alerts import alerts_bp
     
     app.register_blueprint(auth_bp, url_prefix='/api/auth')
     app.register_blueprint(symbols_bp, url_prefix='/api/symbols')
